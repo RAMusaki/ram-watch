@@ -1,0 +1,11 @@
+# secrets
+.env
+# local data
+state/
+*.log
+debug_*.html
+*.tmp
+# python
+__pycache__/
+.pytest_cache/
+.venv/

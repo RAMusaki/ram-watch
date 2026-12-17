@@ -1,0 +1,37 @@
+# RAM WATCH — список отслеживаемых страниц.
+# id: только a-z 0-9 _ -   every_hours: как часто проверять
+# selector: CSS-селектор нужного блока (необязательно)
+# ignore: регулярки строк, которые надо игнорировать (необязательно)
+# min_change_chars: меньше этого числа изменённых символов — не уведомлять
+# local: true — проверять только на ПК (онлайн-режим пропустит)
+# enabled: false — выключить
+
+pages:
+  - id: gemini-prices
+    name: Gemini API — цены
+    url: https://ai.google.dev/gemini-api/docs/pricing
+    every_hours: 24
+
+  - id: firebase-pricing
+    name: Firebase — тарифы и лимиты
+    url: https://firebase.google.com/pricing
+    every_hours: 24
+
+  - id: python-downloads
+    name: Python — новые версии
+    url: https://www.python.org/downloads/
+    selector: .download-list-widget
+    every_hours: 24
+
+  - id: android-versions
+    name: Android — версии платформы
+    url: https://developer.android.com/about/versions
+    every_hours: 24
+
+  # Тестовая страница: меняется постоянно. Включать только для проверки уведомлений:
+  #   python watch.py --check hn-test
+  - id: hn-test
+    name: Hacker News (тест уведомлений)
+    url: https://news.ycombinator.com/
+    every_hours: 1
+    enabled: false
